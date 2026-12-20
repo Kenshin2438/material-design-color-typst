@@ -11,7 +11,6 @@
 // seed 为不透明 Typst 颜色或十六进制字符串；source 是种子色的 sRGB 表示，不一定等于 primary。
 // 默认保留 2021 版原有配色。contrast 在 -1、0、0.5、1（低、标准、中、高）间插值。
 #let material-colors(seed, variant: "tonal-spot", contrast: 0, spec: "2021") = {
-  import "src/color/conversion.typ": rgb8
   import "src/color/hct.typ": describe
   import "src/palettes.typ": resolve-spec, palette-pair, scales
   import "src/roles/spec-2021.typ" as classic
@@ -23,7 +22,7 @@
   let spec = resolve-spec(spec, variant)
   assert(type(contrast) in (int, float) and contrast >= -1 and contrast <= 1,
     message: "contrast 应为 -1 到 1 之间的数值。")
-  let hct = describe(rgb8(source))
+  let hct = describe(source)
   let (light, dark) = palette-pair(hct, variant, spec)
   // 仅旧版 Fidelity / Content 的角色计算还需要原色的实际色调。
   let roles = if spec == "2025" { modern.roles } else { classic.roles.with(hct) }

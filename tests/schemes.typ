@@ -47,3 +47,6 @@
 // 黄色主色在新版 Expressive 中有独立的上限，青色则限制亮端色调。
 #assert.eq(material-colors("#ff0", spec: 2025, variant: "expressive").light.primary, rgb("3e3e00"))
 #assert.eq(material-colors("#0ff", spec: 2025, variant: "expressive").dark.primary, rgb("e2fffe"))
+
+// 种子色先量化为 8 位 sRGB，再按 MCU 的传递函数转换，避免末位通道漂移。
+#assert.eq(material-colors("#00ff80", variant: "neutral", contrast: -1).dark.on-tertiary-fixed, rgb("b5cab4"))

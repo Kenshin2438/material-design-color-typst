@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // 依据 Material Color Utilities 0.4.0 的 dynamiccolor/dynamic_scheme.js。
 // 上游 Copyright 2022 Google LLC；Apache-2.0（https://www.apache.org/licenses/LICENSE-2.0）。
 #import "color/temperature.typ": temperature-tertiary

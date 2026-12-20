@@ -1,15 +1,22 @@
 #import "../lib.typ": material-colors
+#import "../src/roles/contrast.typ": ratio-of
 
 // 基准：默认的 2021 TonalSpot 方案；核对接近白点的色域边界，尤其是黄色色板的 T99。
 #assert.eq((material-colors("#ff0").palettes.primary)(99), rgb("ffffd6"))
 #assert.eq((material-colors("#ff0").palettes.secondary)(99), rgb("fffdea"))
 #assert.eq((material-colors("#6750a4").palettes.primary)(99), rgb("fffbff"))
 
+// 白色种子的彩度很低，检查 Vibrant 次色板在 T25 的舍入结果。
+#assert.eq((material-colors("#fff", variant: "vibrant").palettes.secondary)(25), rgb("17404f"))
+
 // 以线性 sRGB 计算相对亮度。
 #let luminance(c) = {
   let (r, g, b) = color.linear-rgb(c).components(alpha: false).map(float)
   0.2126 * r + 0.7152 * g + 0.0722 * b
 }
+
+// 与 MCU 相同，计算对比度前将色调限制在有效范围内。
+#assert.eq(ratio-of(-10, 110), 21)
 
 // 默认方案下，各组文字与底色的对比度至少为 4.5:1。
 #for seed in ("#6750a4", "#f00", "#0f0", "#00f", black, gray, white) {

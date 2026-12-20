@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // 依据 Material Color Utilities 0.4.0：temperature/temperature_cache.js 与
 // dislike/dislike_analyzer.js（Copyright 2023 Google LLC，Apache-2.0）。
 #import "conversion.typ": lab-axes

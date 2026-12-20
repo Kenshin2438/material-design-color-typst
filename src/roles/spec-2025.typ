@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2022, 2025 Google LLC
 // Material 3 Expressive（2025，phone）。由 Google Material Color Utilities 0.4.0
 // 的 color_spec_2025、dynamic_color 规则改写为按色组求值的 Typst 实现，见 NOTICE。
 #import "../color/hct.typ": from-hct, describe

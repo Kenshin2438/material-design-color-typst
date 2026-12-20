@@ -3,6 +3,7 @@ name = "material-design-color-typst"
 version = "0.1.0"
 entrypoint = "lib.typ"
 authors = ["Kenshin2438"]
+repository = "https://github.com/Kenshin2438/material-design-color-typst"
 license = "MIT AND Apache-2.0"
 description = "Generate Material 3 color roles and tonal palettes from a seed color."
 exclude = ["/examples", "/tests", "/*.pdf"]

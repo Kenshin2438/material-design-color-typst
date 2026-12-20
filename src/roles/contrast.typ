@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2022, 2023 Google LLC
 // 两版角色共用的对比度算法。参考 Google Material Color Utilities（Apache-2.0）：
 // contrast/contrast、dynamiccolor/contrast_curve 和 dynamiccolor/dynamic_color。
 #import "../color/conversion.typ": luminance, lightness
@@ -9,7 +11,11 @@
   else { medium + (high - medium) * (2 * level - 1) }
 }
 
-#let ratio-of(a, b) = (luminance(calc.max(a, b)) + 0.05) / (luminance(calc.min(a, b)) + 0.05)
+#let ratio-of(a, b) = {
+  let a = calc.clamp(a, 0, 100)
+  let b = calc.clamp(b, 0, 100)
+  (luminance(calc.max(a, b)) + 0.05) / (luminance(calc.min(a, b)) + 0.05)
+}
 
 // 反解 WCAG 亮度比并留 0.4 色调的量化余量。none 表示该方向无法达到目标。
 #let candidate(bg, ratio, lighter) = {
