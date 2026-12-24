@@ -1,9 +1,9 @@
 [package]
-name = "material-design-color-typst"
+name = "mdc"
 version = "0.1.0"
 entrypoint = "lib.typ"
 authors = ["Kenshin2438"]
-repository = "https://github.com/Kenshin2438/material-design-color-typst"
+repository = "https://github.com/Kenshin2438/mdc-typst"
 license = "MIT AND Apache-2.0"
 description = "Generate Material 3 color roles and tonal palettes from a seed color."
 exclude = ["/examples", "/tests", "/*.pdf"]
